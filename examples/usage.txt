@@ -1,0 +1,35 @@
+APK Size Analyzer — example commands
+====================================
+
+1. Analyze an APK (default command, human-readable tables)
+   python3 apk_analyzer.py app-release.apk
+
+2. Analyze an AAB, show the 30 largest files
+   python3 apk_analyzer.py analyze app-release.aab --top 30
+
+3. Analyze without the suggestions section
+   python3 apk_analyzer.py analyze app-release.apk --no-suggestions
+
+4. JSON report for scripts / CI artifacts
+   python3 apk_analyzer.py analyze app-release.apk --json > report.json
+
+5. Compare two builds (what grew, what was added/removed)
+   python3 apk_analyzer.py compare app-v1.apk app-v2.apk
+
+6. CI size gate: fail (exit code 3) if the APK grows by more than 500 KB
+   python3 apk_analyzer.py compare baseline.apk app-release.apk --fail-if-grows-by 500KB
+
+7. CI size gate by percentage
+   python3 apk_analyzer.py compare baseline.apk app-release.apk --fail-if-grows-by 5%
+
+8. List native libraries only
+   python3 apk_analyzer.py files app-release.apk --ext .so
+
+9. List large assets (at least 100 KB)
+   python3 apk_analyzer.py files app-release.apk --category assets --min-size 100KB
+
+10. Largest PNG images as JSON
+    python3 apk_analyzer.py files app-release.apk --ext png --top 10 --json
+
+Exit codes: 0 = ok, 1 = file error (missing/corrupt/not a zip),
+            2 = usage error, 3 = size gate exceeded.
